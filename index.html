@@ -1,0 +1,939 @@
+import { useState, useEffect, useCallback } from "react";
+import { cn } from "./utils/cn";
+
+/* ───────── NAVIGATION ───────── */
+const NAV_LINKS = [
+  { label: "Home", href: "#hero" },
+  { label: "About & Edu", href: "#about" },
+  { label: "Skills & Tools", href: "#skills" },
+  { label: "Services", href: "#services" },
+  { label: "Projects & YouTube", href: "#portfolio" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Contact", href: "#contact" },
+];
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <nav
+      className={cn(
+        "fixed top-0 z-50 w-full transition-all duration-300",
+        scrolled
+          ? "bg-dark/90 backdrop-blur-lg shadow-lg shadow-indigo-500/5"
+          : "bg-transparent"
+      )}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <a href="#hero" className="text-2xl font-bold tracking-tight text-white flex items-center gap-1">
+          Omkar Dhole<span className="text-primary text-3xl">.</span>
+        </a>
+
+        {/* Desktop */}
+        <ul className="hidden items-center gap-6 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden lg:flex items-center gap-4">
+          <a
+            href="https://linkedin.com/in/omkardhole07/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-slate-300 hover:text-indigo-400 transition-colors text-xl"
+            title="LinkedIn Profile"
+          >
+            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+          <a
+            href="#contact"
+            className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-indigo-500/30"
+          >
+            Get in Touch
+          </a>
+        </div>
+
+        {/* Mobile toggle */}
+        <button
+          className="flex flex-col gap-1.5 lg:hidden p-2 text-slate-300 hover:text-white"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle Menu"
+        >
+          <span
+            className={cn(
+              "block h-0.5 w-6 rounded bg-current transition-all",
+              mobileOpen && "translate-y-2 rotate-45"
+            )}
+          />
+          <span
+            className={cn(
+              "block h-0.5 w-6 rounded bg-current transition-all",
+              mobileOpen && "opacity-0"
+            )}
+          />
+          <span
+            className={cn(
+              "block h-0.5 w-6 rounded bg-current transition-all",
+              mobileOpen && "-translate-y-2 -rotate-45"
+            )}
+          />
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        className={cn(
+          "overflow-hidden bg-dark/95 backdrop-blur-lg transition-all duration-300 lg:hidden border-b border-slate-800",
+          mobileOpen ? "max-h-96 py-6" : "max-h-0"
+        )}
+      >
+        <ul className="flex flex-col items-center gap-4">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-base font-medium text-slate-300 transition-colors hover:text-indigo-400"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li className="pt-2 flex items-center gap-4">
+            <a
+              href="https://linkedin.com/in/omkardhole07/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-300 hover:text-indigo-400"
+            >
+              <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20"
+            >
+              Get in Touch
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
+/* ───────── HERO ───────── */
+function Hero() {
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-dark px-6 pt-28 pb-16"
+    >
+      {/* Animated background blobs */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="animate-gradient absolute -top-1/2 -left-1/4 h-[600px] w-[600px] rounded-full bg-gradient-to-br from-indigo-500/20 via-purple-500/10 to-transparent blur-3xl" />
+        <div className="animate-gradient absolute -bottom-1/2 -right-1/4 h-[500px] w-[500px] rounded-full bg-gradient-to-tl from-amber-500/10 via-pink-500/10 to-transparent blur-3xl" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-4 py-1.5 text-sm text-indigo-300 animate-fade-in-up">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+          </span>
+          Available for Freelance & Full-time Roles
+        </div>
+
+        <h1 className="mb-4 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl animate-fade-in-up">
+          Hi, I'm{" "}
+          <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Omkar Dhole
+          </span>
+        </h1>
+
+        <p className="mx-auto mb-6 max-w-3xl text-xl font-semibold text-slate-200 animate-fade-in-up">
+          Results-Driven Digital Marketing Specialist & YouTube Content Strategist
+        </p>
+
+        <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg animate-fade-in-up">
+          Specializing in SEO, YouTube Analytics, WordPress Development, and Social Media Marketing. Skilled in managing viral YouTube Shorts channels and turning audience insights into measurable brand growth.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-4 animate-fade-in-up">
+          <a
+            href="#contact"
+            className="rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-white transition-all hover:bg-primary-dark hover:shadow-xl hover:shadow-indigo-500/30 active:scale-95"
+          >
+            Let's Collaborate
+          </a>
+          <a
+            href="#portfolio"
+            className="rounded-full border border-slate-600 bg-slate-900/50 px-8 py-3.5 text-base font-semibold text-white transition-all hover:border-indigo-400 hover:text-indigo-300 active:scale-95"
+          >
+            Explore My Work & Channel
+          </a>
+          <a
+            href="https://linkedin.com/in/omkardhole07/"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-6 py-3.5 text-base font-semibold text-indigo-300 transition-all hover:bg-indigo-500/20 flex items-center gap-2"
+          >
+            <span>Connect on LinkedIn</span>
+            <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+
+        {/* Key Highlights */}
+        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-slate-800 pt-10 sm:grid-cols-4 animate-fade-in-up max-w-4xl mx-auto">
+          {[
+            { value: "YouTube SEO", label: "Shorts & Video Optimization" },
+            { value: "Technical SEO", label: "SEMrush & Search Console" },
+            { value: "WordPress", label: "Custom Site Development" },
+            { value: "B.Tech", label: "Biotechnology Background" },
+          ].map((stat) => (
+            <div key={stat.label} className="p-4 rounded-xl bg-dark-light/50 border border-slate-800/80">
+              <p className="text-xl font-bold text-white sm:text-2xl text-indigo-400">{stat.value}</p>
+              <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── ABOUT & EDUCATION ───────── */
+function About() {
+  return (
+    <section id="about" className="bg-dark-light px-6 py-24 border-t border-slate-800/80">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          
+          {/* Main Bio */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-block">
+              <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+                About Omkar Dhole
+              </span>
+              <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+                Combining Data, Biotechnology & Viral Content Strategy
+              </h2>
+            </div>
+            
+            <div className="rounded-2xl bg-dark p-6 border border-slate-800 text-slate-300 leading-relaxed text-base shadow-xl space-y-4">
+              <p>
+                I am a <strong className="text-white">Results-driven Digital Marketing Specialist</strong> with deep expertise in <span className="text-indigo-400 font-medium">Search Engine Optimization (SEO)</span>, <span className="text-indigo-400 font-medium">YouTube SEO</span>, <span className="text-indigo-400 font-medium">WordPress Development</span>, and <span className="text-indigo-400 font-medium">Social Media Marketing</span>.
+              </p>
+              <p>
+                Skilled in keyword research, content marketing, Google Analytics, on-page optimization, technical SEO, and compelling content creation. I am experienced in managing high-velocity <strong className="text-white">YouTube Shorts channels</strong> with a calculated mix of original and repurposed content designed to maximize reach, viewer retention, and engagement.
+              </p>
+              <p>
+                Adept at leveraging industry-leading SEO tools such as <strong className="text-white">SEMrush</strong>, <strong className="text-white">Google Search Console</strong>, and <strong className="text-white">YouTube Analytics</strong> to deliver transparent, measurable growth.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              {[
+                "Keyword Research",
+                "On-Page Optimization",
+                "Technical SEO",
+                "YouTube Shorts Strategy",
+                "Content Repurposing",
+                "Data Analysis"
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-300 flex items-center gap-1.5"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Education & Quick Profile Cards */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-900/20 via-dark to-dark p-7 relative overflow-hidden shadow-2xl">
+              <div className="absolute top-0 right-0 p-4 opacity-10 text-8xl pointer-events-none">🎓</div>
+              <span className="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                Education
+              </span>
+              <h3 className="mt-4 text-2xl font-bold text-white flex items-center gap-2">
+                B.Tech in Biotechnology
+              </h3>
+              <p className="mt-2 text-sm text-slate-400 leading-relaxed">
+                My Bachelor of Technology in Biotechnology equipped me with strong analytical thinking, scientific research methodologies, data interpretation skills, and structured problem-solving abilities that give me a unique edge in SEO and data-driven marketing.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-800 bg-dark p-7 shadow-xl space-y-4">
+              <h4 className="text-lg font-semibold text-white border-b border-slate-800 pb-3 flex items-center gap-2">
+                <span>⚡</span> Contact Snapshot
+              </h4>
+              <ul className="space-y-3 text-sm">
+                <li className="flex items-center gap-3 text-slate-300">
+                  <span className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400">📧</span>
+                  <div>
+                    <span className="text-xs text-slate-500 block">Email Address</span>
+                    <a href="mailto:Omkardhole733@gmail.com" className="hover:text-indigo-400 font-medium text-white transition-colors">
+                      Omkardhole733@gmail.com
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-center gap-3 text-slate-300">
+                  <span className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400">📞</span>
+                  <div>
+                    <span className="text-xs text-slate-500 block">Phone / WhatsApp</span>
+                    <a href="tel:+919096136873" className="hover:text-indigo-400 font-medium text-white transition-colors">
+                      +91 9096136873
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-center gap-3 text-slate-300">
+                  <span className="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400">💼</span>
+                  <div>
+                    <span className="text-xs text-slate-500 block">LinkedIn</span>
+                    <a href="https://linkedin.com/in/omkardhole07/" target="_blank" rel="noreferrer" className="hover:text-indigo-400 font-medium text-white transition-colors truncate block max-w-[200px] sm:max-w-xs">
+                      linkedin.com/in/omkardhole07/
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── SKILLS ───────── */
+const SKILL_CATEGORIES = [
+  {
+    category: "SEO & Analytics",
+    icon: "🔍",
+    skills: [
+      "Google Search Console",
+      "SEMrush",
+      "YouTube SEO",
+      "Google Analytics",
+      "YouTube Analytics",
+      "Campaign Metrics"
+    ]
+  },
+  {
+    category: "Marketing & Strategy",
+    icon: "📈",
+    skills: [
+      "Social Media Marketing",
+      "Content Marketing",
+      "Email Marketing",
+      "Market Research",
+      "Lead Generation",
+      "On-Page & Technical SEO"
+    ]
+  },
+  {
+    category: "Content Creation & Video",
+    icon: "🎬",
+    skills: [
+      "YouTube Shorts Creation",
+      "Original & Repurposed Content",
+      "Canva",
+      "CapCut",
+      "Content Scripting",
+      "Audience Retention Strategy"
+    ]
+  },
+  {
+    category: "Development & AI Tools",
+    icon: "⚡",
+    skills: [
+      "WordPress Development",
+      "ChatGPT (Prompt Engineering)",
+      "Microsoft Excel (Data Analysis)",
+      "Website Optimization",
+      "CMS Management",
+      "AI Marketing Automation"
+    ]
+  }
+];
+
+function Skills() {
+  return (
+    <section id="skills" className="bg-dark px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+            Competencies
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            My Skills & Toolbelt
+          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-slate-400">
+            A comprehensive overview of the digital platforms, analytical software, content suites, and core skills I utilize to drive results.
+          </p>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          {SKILL_CATEGORIES.map((group) => (
+            <div
+              key={group.category}
+              className="rounded-2xl border border-slate-800 bg-dark-light p-6 transition-all hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center gap-3 mb-5">
+                  <span className="text-3xl p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400">
+                    {group.icon}
+                  </span>
+                  <h3 className="font-bold text-lg text-white leading-tight">
+                    {group.category}
+                  </h3>
+                </div>
+                <ul className="space-y-2.5">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="flex items-center gap-2 text-sm text-slate-300">
+                      <svg className="w-4 h-4 text-indigo-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span>{skill}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500 font-medium">
+                <span>Proficiency</span>
+                <span className="text-indigo-400 font-semibold">Advanced</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── SERVICES ───────── */
+const SERVICES = [
+  {
+    icon: "🎥",
+    title: "YouTube Shorts & Channel Growth",
+    desc: "End-to-end management of YouTube Shorts channels utilizing a high-retention mix of original and repurposed content. Deep video keyword research and YouTube Analytics optimization to maximize reach.",
+  },
+  {
+    icon: "🔍",
+    title: "Full-Stack SEO Optimization",
+    desc: "Targeted keyword research, on-page adjustments, and technical SEO audits using SEMrush and Google Search Console to boost organic search rankings and domain authority.",
+  },
+  {
+    icon: "🌐",
+    title: "WordPress Website Development",
+    desc: "Building fast, responsive, and SEO-optimized WordPress websites and landing pages tailored for lead generation, user experience, and seamless content marketing.",
+  },
+  {
+    icon: "📱",
+    title: "Social Media Marketing",
+    desc: "Strategic content marketing and campaign execution across social platforms. Leveraging Canva and CapCut to craft highly shareable visual assets and short-form videos.",
+  },
+  {
+    icon: "📊",
+    title: "Analytics & Campaign Metrics",
+    desc: "Setting up Google Analytics, tracking campaign performance, conducting thorough market research, and transforming raw data into actionable growth insights.",
+  },
+  {
+    icon: "🎯",
+    title: "Lead Generation & Email Marketing",
+    desc: "Designing conversion-focused lead generation funnels and targeted email marketing campaigns to nurture subscribers into loyal customers.",
+  },
+];
+
+function Services() {
+  return (
+    <section id="services" className="bg-dark-light px-6 py-24 border-t border-slate-800/80">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+            Services
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            What I Deliver
+          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-slate-400">
+            Tailored digital marketing and content execution designed to increase visibility, engagement, and conversions.
+          </p>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map((service) => (
+            <div
+              key={service.title}
+              className="group rounded-2xl border border-slate-800 bg-dark p-7 transition-all hover:-translate-y-1 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10"
+            >
+              <div className="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-500/10 text-2xl group-hover:bg-indigo-500/20 group-hover:scale-110 transition-all">
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-bold text-white">
+                {service.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                {service.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── PORTFOLIO & YOUTUBE SHOWCASE ───────── */
+const PROJECTS = [
+  {
+    title: "YouTube Shorts Channel Creation (Freelance)",
+    role: "YouTube Content Creator & SEO Specialist",
+    category: "YouTube Content & Strategy",
+    desc: "Built and managed a YouTube Shorts channel with highly engaging original and repurposed videos. Executed YouTube SEO, thumbnail optimization, sound trend analysis, and retention editing to maximize algorithmic reach and engagement.",
+    tags: ["YouTube Shorts", "CapCut", "YouTube Analytics", "Content Repurposing", "Viral Hooks"],
+    stats: ["High Viewer Retention", "Algorithmic Reach", "Audience Engagement"],
+    featured: true
+  },
+  {
+    title: "SEMrush & Search Console SEO Optimization",
+    role: "SEO Specialist",
+    category: "Technical & On-Page SEO",
+    desc: "Conducted exhaustive keyword research, resolved critical indexing issues via Google Search Console, and optimized on-page content structures using SEMrush to drive measurable organic visibility.",
+    tags: ["SEMrush", "Google Search Console", "Keyword Research", "On-Page SEO"],
+    stats: ["Optimized Indexing", "Keyword Authority", "Measurable Traffic"],
+    featured: false
+  },
+  {
+    title: "WordPress Lead Generation Platform",
+    role: "WordPress Developer & Marketer",
+    category: "Web Dev & Lead Gen",
+    desc: "Developed a responsive WordPress site integrated with lead magnets, automated email nurturing workflows, and Google Analytics event tracking to capture and convert targeted market leads.",
+    tags: ["WordPress", "Lead Generation", "Email Marketing", "Google Analytics"],
+    stats: ["Responsive UI", "Automated Funnel", "Clear Conversion Tracking"],
+    featured: false
+  },
+  {
+    title: "Social Media & Video Marketing Campaign",
+    role: "Social Media Strategist",
+    category: "Social Media & Creative",
+    desc: "Utilized Canva, CapCut, and ChatGPT to produce compelling daily short-form videos and visual creatives. Conducted comprehensive market research and tracked campaign metrics to refine messaging.",
+    tags: ["Canva", "CapCut", "ChatGPT", "Social Media Marketing", "Excel Analytics"],
+    stats: ["Data-Backed Creatives", "Multi-Platform Reach", "High CTR"],
+    featured: false
+  }
+];
+
+function Portfolio() {
+  return (
+    <section id="portfolio" className="bg-dark px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+            Experience & Portfolio
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            Featured Work & YouTube Channel
+          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-slate-400">
+            Highlighting my freelance YouTube content creation alongside core digital marketing initiatives.
+          </p>
+        </div>
+
+        <div className="space-y-8">
+          {PROJECTS.map((project) => (
+            <div
+              key={project.title}
+              className={cn(
+                "rounded-2xl border p-8 transition-all relative overflow-hidden",
+                project.featured
+                  ? "border-indigo-500/60 bg-gradient-to-r from-indigo-950/40 via-dark-light to-dark-light shadow-2xl shadow-indigo-500/10"
+                  : "border-slate-800 bg-dark-light hover:border-slate-700"
+              )}
+            >
+              {project.featured && (
+                <div className="absolute top-0 right-0 bg-gradient-to-l from-indigo-600 to-purple-600 text-white text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl shadow-lg flex items-center gap-1.5">
+                  <span>★ Featured Experience</span>
+                </div>
+              )}
+
+              <div className="grid lg:grid-cols-12 gap-6 items-center">
+                <div className="lg:col-span-8 space-y-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="rounded-full bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 text-xs font-bold text-indigo-300">
+                      {project.category}
+                    </span>
+                    <span className="text-xs text-slate-400 font-medium">
+                      {project.role}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-white flex items-center gap-2">
+                    {project.title}
+                  </h3>
+                  
+                  <p className="text-slate-300 text-base leading-relaxed max-w-3xl">
+                    {project.desc}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-slate-800/80 px-2.5 py-1 text-xs font-medium text-slate-300 border border-slate-700/50"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-4 lg:border-l lg:border-slate-800 lg:pl-8 flex flex-col justify-center gap-3">
+                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Key Strengths Demonstrated
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                    {project.stats.map((st) => (
+                      <div key={st} className="flex items-center gap-2 text-sm font-medium text-indigo-300 bg-dark p-2.5 rounded-lg border border-slate-800">
+                        <svg className="w-4 h-4 text-green-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>{st}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── CERTIFICATIONS & TRAINING ───────── */
+const CERTIFICATIONS = [
+  {
+    title: "Social Media Marketing",
+    issuer: "Hubspot Academy",
+    badge: "🏆 Certified",
+    icon: "📱",
+    desc: "Comprehensive training on developing social media strategies, building engaging content, community management, and measuring social ROI.",
+    color: "from-amber-500/10 to-orange-500/5 border-amber-500/30 text-amber-300"
+  },
+  {
+    title: "Digital India – AI for All",
+    issuer: "Government of India / Digital India",
+    badge: "🇮🇳 Completed",
+    icon: "🤖",
+    desc: "Core training on artificial intelligence concepts, AI applications across digital ecosystems, ethical AI use, and leveraging AI in modern workflows.",
+    color: "from-indigo-500/10 to-blue-500/5 border-indigo-500/30 text-indigo-300"
+  },
+  {
+    title: "IBM SkillBuild – Data Fundamentals",
+    issuer: "IBM",
+    badge: "⚡ Verified Badge",
+    icon: "📊",
+    desc: "Rigorous training in foundational data concepts, data analysis, visual interpretation, and making data-informed decisions in business environments.",
+    color: "from-purple-500/10 to-pink-500/5 border-purple-500/30 text-purple-300"
+  }
+];
+
+function Certifications() {
+  return (
+    <section id="certifications" className="bg-dark-light px-6 py-24 border-t border-slate-800/80">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+            Credentials
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            Certifications and Training
+          </h2>
+          <p className="mt-4 mx-auto max-w-xl text-slate-400">
+            Continuous learning and accredited expertise from world-class institutions.
+          </p>
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-3">
+          {CERTIFICATIONS.map((cert) => (
+            <div
+              key={cert.title}
+              className={cn(
+                "rounded-2xl border bg-gradient-to-br p-8 transition-all hover:-translate-y-1 shadow-lg relative flex flex-col justify-between",
+                cert.color
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <span className="text-4xl bg-dark/60 p-3 rounded-2xl border border-slate-700/50">
+                    {cert.icon}
+                  </span>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-dark/80 border border-slate-700">
+                    {cert.badge}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-white">
+                  {cert.title}
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-indigo-400">
+                  {cert.issuer}
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  {cert.desc}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-slate-700/40 flex items-center gap-2 text-xs text-slate-400 font-medium">
+                <svg className="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>Official Certification Achieved</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── CONTACT ───────── */
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (form.name && form.email && form.message) {
+        setSubmitted(true);
+        setForm({ name: "", email: "", subject: "", message: "" });
+        setTimeout(() => setSubmitted(false), 5000);
+      }
+    },
+    [form]
+  );
+
+  return (
+    <section id="contact" className="bg-dark px-6 py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-16 text-center">
+          <span className="text-sm font-semibold uppercase tracking-widest text-primary">
+            Contact
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            Let's Discuss Your Marketing Goals
+          </h2>
+          <p className="mt-4 mx-auto max-w-2xl text-slate-400">
+            Whether you want to grow a YouTube channel, optimize your site for SEO, or launch data-driven marketing campaigns — I'm ready to help.
+          </p>
+        </div>
+
+        <div className="grid gap-12 lg:grid-cols-12 items-start">
+          
+          {/* Contact Details Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-2xl border border-slate-800 bg-dark-light p-8 shadow-xl space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold text-white">Omkar Dhole</h3>
+                <p className="text-indigo-400 font-medium mt-1">Digital Marketing Specialist</p>
+                <p className="text-slate-400 text-sm mt-3 leading-relaxed">
+                  Reach out via email, WhatsApp, or connect directly on LinkedIn. I generally respond within 24 hours.
+                </p>
+              </div>
+
+              <div className="space-y-6 border-t border-slate-800 pt-6">
+                <a
+                  href="mailto:Omkardhole733@gmail.com"
+                  className="flex items-center gap-4 text-slate-300 hover:text-white group transition-colors"
+                >
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-xl group-hover:bg-indigo-500/20 text-indigo-400">
+                    📧
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white text-sm">Email</h4>
+                    <p className="text-slate-400 text-sm">Omkardhole733@gmail.com</p>
+                  </div>
+                </a>
+
+                <a
+                  href="tel:+919096136873"
+                  className="flex items-center gap-4 text-slate-300 hover:text-white group transition-colors"
+                >
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-xl group-hover:bg-indigo-500/20 text-indigo-400">
+                    📞
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white text-sm">Contact Number</h4>
+                    <p className="text-slate-400 text-sm">+91 9096136873</p>
+                  </div>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/omkardhole07/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-4 text-slate-300 hover:text-white group transition-colors"
+                >
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-xl group-hover:bg-indigo-500/20 text-indigo-400">
+                    💼
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-white text-sm">LinkedIn</h4>
+                    <p className="text-slate-400 text-sm truncate max-w-[200px] sm:max-w-xs">linkedin.com/in/omkardhole07/</p>
+                  </div>
+                </a>
+              </div>
+
+              <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                <span>Location: India</span>
+                <span className="text-green-400 flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                  Open for Opportunities
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-800 bg-dark-light p-8 space-y-5 shadow-xl">
+              <h3 className="text-xl font-bold text-white mb-2">Send a Direct Message</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-slate-300">
+                    Your Name <span className="text-indigo-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="e.g. Rahul Sharma"
+                    className="w-full rounded-xl border border-slate-700 bg-dark px-4 py-3 text-white placeholder-slate-500 outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-slate-300">
+                    Email Address <span className="text-indigo-400">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    placeholder="name@company.com"
+                    className="w-full rounded-xl border border-slate-700 bg-dark px-4 py-3 text-white placeholder-slate-500 outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-slate-300">
+                  Subject / Project Type
+                </label>
+                <input
+                  type="text"
+                  value={form.subject}
+                  onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                  placeholder="e.g. YouTube Channel Growth / SEO Consultation"
+                  className="w-full rounded-xl border border-slate-700 bg-dark px-4 py-3 text-white placeholder-slate-500 outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm"
+                />
+              </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-slate-300">
+                  Message <span className="text-indigo-400">*</span>
+                </label>
+                <textarea
+                  required
+                  rows={5}
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  placeholder="Tell me about your goals, current metrics, or questions..."
+                  className="w-full resize-none rounded-xl border border-slate-700 bg-dark px-4 py-3 text-white placeholder-slate-500 outline-none transition-all focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-4 font-semibold text-white transition-all hover:from-indigo-500 hover:to-purple-500 hover:shadow-lg hover:shadow-indigo-500/25 active:scale-[0.99] text-base"
+              >
+                {submitted ? "✅ Message Sent Successfully!" : "Send Message"}
+              </button>
+              {submitted && (
+                <div className="rounded-xl bg-green-500/10 border border-green-500/30 p-4 text-center text-sm text-green-300">
+                  Thank you for reaching out! I have received your message and will get back to you at Omkardhole733@gmail.com or +91 9096136873 soon.
+                </div>
+              )}
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── FOOTER ───────── */
+function Footer() {
+  return (
+    <footer className="border-t border-slate-800 bg-dark px-6 py-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
+        <div>
+          <p className="text-lg font-bold text-white">Omkar Dhole</p>
+          <p className="text-xs text-slate-400 mt-0.5">Results-driven Digital Marketing Specialist</p>
+        </div>
+        <div className="flex items-center gap-6 text-sm text-slate-400">
+          <a href="mailto:Omkardhole733@gmail.com" className="hover:text-indigo-400 transition-colors">Email</a>
+          <a href="tel:+919096136873" className="hover:text-indigo-400 transition-colors">+91 9096136873</a>
+          <a href="https://linkedin.com/in/omkardhole07/" target="_blank" rel="noreferrer" className="hover:text-indigo-400 transition-colors">LinkedIn</a>
+        </div>
+        <p className="text-xs text-slate-500">
+          © {new Date().getFullYear()} Omkar Dhole. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+/* ───────── APP ───────── */
+export default function App() {
+  return (
+    <div className="bg-dark text-white min-h-screen selection:bg-indigo-500/30">
+      <Navbar />
+      <Hero />
+      <About />
+      <Skills />
+      <Services />
+      <Portfolio />
+      <Certifications />
+      <Contact />
+      <Footer />
+    </div>
+  );
+}
